@@ -1,0 +1,107 @@
+<html>
+<head>
+<title>app.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+app.py</font>
+</center></td></tr></table>
+<pre><span class="s0">from </span><span class="s1">flask </span><span class="s0">import </span><span class="s1">Flask</span><span class="s2">, </span><span class="s1">render_template</span>
+
+<span class="s1">app </span><span class="s2">= </span><span class="s1">Flask</span><span class="s2">(</span><span class="s1">__name__</span><span class="s2">)</span>
+
+<span class="s1">projects </span><span class="s2">= [</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Sumatif Tematik Kelas 8 Semester 1&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Pada proyek sumatif ini saya membuat video pengembangan negara ASEAN Singapura&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project0.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAF2Qa82JMc/LReWnrt6vxlVKNYoHSKZGQ/edit&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Sumatif Tematik Kelas 8 Semester 2&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Pada proyek sumatif ini saya mengembangkan alat rumah tangga&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project1.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAGD2VlRXAU/547CWVkgbj21CuZ3RRebhg/edit&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Sumatif Tematik Kelas 9 Semester 1&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Pada proyek ini saya membuat produk bioteknologi mozzarella&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project2.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAGTy4R7r4w/N9VNntxxUX9UsNNQQJJmZw/edit&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Sumatif Tematik Kelas 9 Semester 2&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Pada proyek ini saya membuat cerita pendek mengenai zaman orde lama dan orde baru Indonesia&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project3.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAGfsS6p6LI/-FnBTmk2kWgrwenbqCQd1A/edit&quot;</span>
+    <span class="s2">},</span>
+<span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Sumatif Matematika Kelas 9&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Pada proyek ini saya membuat miniatur rumah honai dengan ukuran yang akurat&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project4.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAGTOyUq2bM/ucxXU-rtLOdjn1hVBjQkhw/edit&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Folder Drive Karya&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Kumpulan karya saya seperti gambar, poster, dll...&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project5.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://drive.google.com/drive/folders/1PGKwxBORugG14-KbUVow7J2c4exyz7Uw?usp=sharing&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Sumatif Tematik Kelas 10 Semester 1&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Pada proyek ini saya membuat analisis flora fauna, ekonomi, sejarah destinasi wisata Kawah Ijen&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project6.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAGxOb_Bg_w/VjhqxnzMR-6o-0MvjOziSg/edit&quot;</span>
+    <span class="s2">},</span>
+<span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Teks Lembar Hasil Observasi Sumatif Kelas 9 Semester 1&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Teks LHO mengenai destinasi wisata Kawah Ijen dengan Turnitin 29%&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project7.png&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://docs.google.com/document/d/10XnH4DL8zzZvbPeuMmTPv98ZBGQr31GJYFobpDbN5IY/edit?tab=t.0&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Infografis Atom Kelas 10 Semester 1&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Inforgrafis yang menjelaskan sejarah dan fakta-fakta mengenai atom&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project8.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAG42JLZN_s/OQ9ks8oHMSwID8JlUgnO0A/edit&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Infografis Unsur Kimia Hidrogen Kelas 10 Semester 1&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Inforgrafis yang menjelaskan unsur hidrogen&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project9.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAG5zXvXjng/g2G39n2YEbIl9vKEcSduMg/edit&quot;</span>
+    <span class="s2">},</span>
+    <span class="s2">{</span>
+        <span class="s3">&quot;title&quot;</span><span class="s2">: </span><span class="s3">&quot;Math Board Kelas 10 Semester 1&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;description&quot;</span><span class="s2">: </span><span class="s3">&quot;Video penjelasan matematika mengenai logaritma dan barisan geometri&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;image&quot;</span><span class="s2">: </span><span class="s3">&quot;project10.jpg&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;link&quot;</span><span class="s2">: </span><span class="s3">&quot;https://www.canva.com/design/DAGzVl3Khug/rnRHlihZJZoQispXYk7Pgw/edit?utm_content=DAGzVl3Khug&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton&quot;</span>
+    <span class="s2">},</span>
+<span class="s2">]</span>
+
+<span class="s2">@</span><span class="s1">app</span><span class="s2">.</span><span class="s1">route</span><span class="s2">(</span><span class="s3">&quot;/&quot;</span><span class="s2">)</span>
+<span class="s0">def </span><span class="s1">home</span><span class="s2">():</span>
+    <span class="s0">return </span><span class="s1">render_template</span><span class="s2">(</span><span class="s3">&quot;homepage.html&quot;</span><span class="s2">)</span>
+
+<span class="s2">@</span><span class="s1">app</span><span class="s2">.</span><span class="s1">route</span><span class="s2">(</span><span class="s3">&quot;/portfolio&quot;</span><span class="s2">)</span>
+<span class="s0">def </span><span class="s1">portfolio</span><span class="s2">():</span>
+    <span class="s0">return </span><span class="s1">render_template</span><span class="s2">(</span><span class="s3">&quot;portfolio.html&quot;</span><span class="s2">, </span><span class="s1">projects</span><span class="s2">=</span><span class="s1">projects</span><span class="s2">)</span>
+
+<span class="s2">@</span><span class="s1">app</span><span class="s2">.</span><span class="s1">route</span><span class="s2">(</span><span class="s3">&quot;/about&quot;</span><span class="s2">)</span>
+<span class="s0">def </span><span class="s1">about</span><span class="s2">():</span>
+    <span class="s0">return </span><span class="s1">render_template</span><span class="s2">(</span><span class="s3">&quot;about.html&quot;</span><span class="s2">)</span>
+
+<span class="s0">if </span><span class="s1">__name__ </span><span class="s2">== </span><span class="s3">&quot;__main__&quot;</span><span class="s2">:</span>
+    <span class="s1">app</span><span class="s2">.</span><span class="s1">run</span><span class="s2">(</span><span class="s1">debug</span><span class="s2">=</span><span class="s0">True</span><span class="s2">)</span>
+</pre>
+</body>
+</html>
